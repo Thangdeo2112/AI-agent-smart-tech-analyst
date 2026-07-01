@@ -1,42 +1,41 @@
-# Smart Tech Analyst: Production-Style AI Agent
+# 🤖 Smart Tech Analyst Agent
+> **A Production-Ready, Modular Educational AI Agent Framework built with Google ADK (Agent Development Kit)**
 
-An educational, fully-featured AI Research Agent built using **Google Agent Development Kit (Google ADK)**. This project demonstrates modular software engineering patterns applied to AI agent architectures, separating concerns into distinct, testable modules.
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg?style=flat-square&logo=python)](https://www.python.org/)
+[![Google ADK](https://img.shields.io/badge/Google%20ADK-Enabled-green.svg?style=flat-square)](https://github.com/google/adk)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-orange.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
+[![Model Context Protocol](https://img.shields.io/badge/MCP-Filesystem-cyan.svg?style=flat-square)](https://modelcontextprotocol.io)
 
----
-
-## 1. Directory Structure
-
-```
-smart_tech_analyst/
-├── config/             # Pydantic/environment loader settings
-├── database/           # Relational SQLite session & execution logging
-├── agent/              # Google ADK agent definition & custom runner stream
-├── prompts/            # Decoupled text prompts (version-control friendly)
-├── tools/              # Mathematical, Workspace, Date & Web Search tools
-├── mcp/                # Filesystem Model Context Protocol client
-├── services/           # Formatter service (Markdown to styled HTML)
-├── utils/              # Path validation (Path traversal sandboxing)
-├── workspace/          # Safe folder for generated files
-└── main.py             # Premium console CLI
-```
+Smart Tech Analyst is an educational AI Research Agent designed to demonstrate production-grade, modular software engineering patterns. Built on top of **Google ADK**, it goes beyond simple API chatbots by decoupling configurations, prompts, and database transactions into robust, testable modules.
 
 ---
 
-## 2. Architecture & Design Diagrams
+## 🌟 Key Features
 
-### System Architecture
+* **🧩 Clean Modular Architecture**: Strict separation of concerns across configurations, database transactions, prompts, tools, and agent logic.
+* **🛡️ Sandboxed Security**: Path traversal protection module ensuring all file reads/writes remain isolated inside the workspace sandbox.
+* **📂 Model Context Protocol (MCP)**: Dynamic filesystem interaction utilizing the official open-source `@modelcontextprotocol/server-filesystem` server.
+* **📊 Relational SQLite Telemetry**: Automatically records sessions, message histories, run latency metrics, and API token counts.
+* **📝 Formatter Pipeline**: Gracefully parses raw Markdown agent results into responsive, styled HTML reports.
+* **💻 Developer Console CLI**: Interactive CLI supporting sessions management (`sessions`, `history`, `export`, `delete`, `clear`).
+
+---
+
+## 🗺️ System Architecture
+
+### 🔄 Request Flow
 ```mermaid
 graph TD
-    User([CLI User Console]) --> CLI[main.py]
-    CLI --> Runner[agent/runner.py]
-    Runner --> Agent[agent/core_agent.py]
-    Agent --> Tools[tools/ Web Search, Date, Calc]
-    Agent --> MCP[mcp/ Filesystem Server]
-    Runner --> DB[(SQLite Database)]
-    MCP --> Reports[(Workspace Reports)]
+    User([🖥️ CLI Console]) -->|1. Inquire| CLI[main.py]
+    CLI -->|2. Execute Run| Runner[agent/runner.py]
+    Runner -->|3. Route Query| Agent[agent/core_agent.py]
+    Agent -->|4. Fetch Web| DDG[tools/web_search.py]
+    Agent -->|5. Write Reports| MCP[mcp_integration/mcp_client.py]
+    MCP -->|6. Sandbox Operations| WS[(📁 workspace/reports/)]
+    Runner -->|7. Audit Logs| DB[(🗄️ SQLite Database)]
 ```
 
-### Database Entity-Relationship (ER) Diagram
+### 🗄️ Database Entity-Relationship (ER) Schema
 ```mermaid
 erDiagram
     SESSIONS ||--o{ MESSAGES : "has"
@@ -85,27 +84,66 @@ erDiagram
 
 ---
 
-## 3. Installation Guide
+## 📂 Project Organization
 
-1. Activate your virtual environment:
-   ```bash
-   cd adk_agent_project
-   .\.venv\Scripts\Activate.ps1
-   ```
-2. Enter the project directory:
-   ```bash
-   cd smart_tech_analyst
-   ```
-3. Run the CLI:
-   ```bash
-   python main.py
-   ```
+```
+smart_tech_analyst/
+├── config/              # Centralized settings & Pydantic config
+├── database/            # Relational SQLite database layer
+├── agent/               # Google ADK agent assembly & runner metrics logger
+├── prompts/             # Text prompts decoupled from code (.txt)
+├── tools/               # Independent plugins (Search, Math, Date, Workspace)
+├── mcp_integration/     # Model Context Protocol filesystem client
+├── services/            # Markdown-to-HTML parser pipeline
+├── utils/               # Path validation & sandbox protection helper
+├── workspace/           # Safe folder containing generated Markdown & HTML reports
+├── logs/                # Persistent execution log files
+└── main.py              # CLI Console loop entry point
+```
 
 ---
 
-## 4. Usage Examples
+## ⚡ Quick Start
 
-- **Research topic**: `research Python 3.13 features`
-- **Audit sessions**: `sessions`
-- **View chat logs**: `history session_id`
-- **Convert Report to HTML**: `export session_id python313.md`
+### 1. Prerequisites
+Ensure you have **Python 3.12+** and **NodeJS/npm** (needed to run MCP server via `npx`).
+
+### 2. Installation
+Kích hoạt môi trường ảo của bạn và cài đặt các thư viện cần thiết:
+```bash
+# Di chuyển tới thư mục gốc chứa venv
+cd adk_agent_project
+.\.venv\Scripts\Activate.ps1
+
+# Đi tới thư mục dự án
+cd smart_tech_analyst
+```
+
+### 3. Cấu hình môi trường
+Tạo file `.env` tại thư mục `smart_tech_analyst/` và điền khóa API của bạn:
+```env
+GOOGLE_API_KEY=your_gemini_api_key_here
+MODEL_NAME=gemini-3.1-flash-lite
+TEMPERATURE=0.2
+```
+
+### 4. Khởi chạy Console
+```bash
+python main.py
+```
+
+---
+
+## 🎮 Command Usage
+
+Khi console khởi động, hãy sử dụng các lệnh dưới đây để tương tác:
+
+| Command | Usage | Description |
+| :--- | :--- | :--- |
+| `research` | `research <topic>` | Khởi chạy tìm kiếm mạng đa luồng và tạo báo cáo markdown tự động |
+| `sessions` | `sessions` | Liệt kê tất cả các phiên hội thoại trong SQLite Database |
+| `history` | `history <session_id>` | Xem lại lịch sử chat đầy đủ của phiên đó |
+| `export` | `export <session_id> <file_name.md>` | Render file báo cáo Markdown thành file HTML có giao diện đẹp mắt |
+| `delete` | `delete <session_id>` | Xóa phiên hội thoại đó và toàn bộ dữ liệu liên quan trong DB |
+| `clear` | `clear` | Xóa sạch màn hình Terminal |
+| `exit` | `exit` | Thoát ứng dụng |
