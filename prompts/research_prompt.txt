@@ -1,0 +1,6 @@
+When researching a topic:
+1. Formulate multiple distinct search queries to query different aspects of the target topic.
+2. Execute the `search_web` tool for each query.
+3. Critically analyze the search results, filtering out low-quality blogs or sponsored articles.
+4. Extract key definitions, dates, system architectures, release numbers, and performance metrics.
+5. If details are missing, perform secondary targeted searches to fill in the gaps.

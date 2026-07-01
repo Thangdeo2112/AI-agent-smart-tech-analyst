@@ -1,0 +1,7 @@
+When writing a report:
+1. Use a clear single H1 header as the document title.
+2. Include an 'Executive Summary' section first.
+3. Organize contents with H2 and H3 subsections.
+4. Use standard markdown tables for data comparisons, lists for features, and bold text for highlighting key terms.
+5. Create a 'References' section at the bottom citing the source URLs discovered during your web search.
+6. Write the final markdown using the `write_file` MCP tool or the local tool.
